@@ -1,0 +1,7 @@
+{
+  "name": "ideal-gas-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive visualization of a 2D or 3D gas of elastic particles relaxing to the Maxwell-Boltzmann distribution",
+  "scripts": { "test": "node --test" }
+}

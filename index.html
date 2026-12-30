@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideal gas simulator</title>
+<meta name="claude:search" content="Interactive physics simulation of a two-dimensional gas of elastic disks bouncing in a box, or of balls in a 3D box you can turn. Watch the speeds relax to the Maxwell-Boltzmann distribution in live histograms, or add a heavy disk to see Brownian motion. Dark page with a particle view beside three charts and a row of controls.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="stage">
+    <canvas id="box" role="img" aria-label="Animated view of disks bouncing in a closed box"></canvas>
+    <p id="hint" class="only3d" hidden>Drag to turn</p>
+  </section>
+  <section id="charts">
+    <figure>
+      <figcaption>Speed</figcaption>
+      <canvas id="speedChart" role="img" aria-label="Histogram of disk speeds with the Maxwell-Boltzmann prediction"></canvas>
+    </figure>
+    <figure>
+      <figcaption>Horizontal velocity</figcaption>
+      <canvas id="vxChart" role="img" aria-label="Histogram of horizontal velocities with the Maxwell-Boltzmann prediction"></canvas>
+    </figure>
+    <ul id="legend">
+      <li><span class="key disks"></span><span data-3d="Balls per bin">Disks per bin</span></li>
+      <li><span class="key theory"></span>Maxwell–Boltzmann</li>
+      <li class="heavyOnly"><span class="key heavy"></span><span data-3d="Heavy ball and its path">Heavy disk and its path</span></li>
+    </ul>
+    <figure>
+      <figcaption>Speed distance from Maxwell–Boltzmann</figcaption>
+      <canvas id="distanceChart" role="img" aria-label="Distance from equilibrium against collisions per disk"></canvas>
+    </figure>
+    <dl id="readout">
+      <div><dt data-3d="Hits per ball">Hits per disk</dt><dd id="perDisk"></dd></div>
+      <div><dt>Collisions</dt><dd id="collisions"></dd></div>
+      <div><dt>Distance</dt><dd id="distance"></dd></div>
+      <div><dt>Energy error</dt><dd id="energy"></dd></div>
+      <div class="heavyOnly"><dt>Heavy hits</dt><dd id="heavyHits"></dd></div>
+      <div class="heavyOnly"><dt>Moved</dt><dd id="heavyMoved"></dd></div>
+    </dl>
+  </section>
+  <div id="tip" hidden></div>
+</main>
+<footer>
+  <p id="note" class="note" aria-live="polite"></p>
+  <button id="play" type="button">Play</button>
+  <button id="restart" type="button">Restart</button>
+  <label>Space <select id="dimensions">
+    <option value="2" selected>2D</option>
+    <option value="3">3D</option>
+  </select></label>
+  <label>Start <select id="scenario"></select></label>
+  <label><span data-3d="Balls">Disks</span> <select id="count">
+    <option>100</option>
+    <option>300</option>
+    <option selected>1000</option>
+    <option>3000</option>
+  </select></label>
+  <label><span data-3d="Volume filled">Area filled</span> <input id="fill" type="range" min="1" max="40" step="1" value="8"> <output id="fillOut"></output></label>
+  <label><span data-3d="Heavy ball">Heavy disk</span> <select id="heavy">
+    <option value="0" selected>None</option>
+    <option value="10">10× mass</option>
+    <option value="100">100× mass</option>
+    <option value="1000">1000× mass</option>
+  </select></label>
+  <label>Playback speed <input id="rate" type="range" min="-2" max="0" step="0.05" value="-1.4"> <output id="rateOut"></output></label>
+  <label>Histograms <select id="smoothing">
+    <option value="0" selected>This instant</option>
+    <option value="2">Averaged over ~2 collisions</option>
+    <option value="10">Averaged over ~10 collisions</option>
+  </select></label>
+  <button id="helpButton" class="help" type="button" popovertarget="help" aria-label="Controls and key" title="Controls and key">?</button>
+  <section id="help" class="help-panel" popover aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Controls</h2>
+    <dl>
+      <div><dt>Space</dt><dd>Play and pause</dd></div>
+      <div><dt>Hover a chart</dt><dd>Read its values</dd></div>
+      <div><dt>In 3D</dt><dd>Drag the box to turn it, or click it and use the arrow keys</dd></div>
+      <div><dt>Restarts</dt><dd>Changing Space, Start, the number of disks, Area filled or Heavy disk starts a new run</dd></div>
+    </dl>
+    <h2>Reading the page</h2>
+    <dl>
+      <div><dt>Colour</dt><dd>Disks are coloured by speed, lighter is faster. The bars of the Speed chart use the same colours, so it is also the key.</dd></div>
+      <div><dt>Speeds</dt><dd>In units of the rms speed, which collisions never change</dd></div>
+      <div><dt>Distance</dt><dd>How far the speeds are from Maxwell–Boltzmann: 1 is as far as can be. A finite gas keeps fluctuating, so it levels off near the dashed line rather than at 0.</dd></div>
+      <div><dt>Playback speed</dt><dd>×1 runs one unit of simulated time per second; a unit of length is the box height</dd></div>
+    </dl>
+  </section>
+</footer>
+<script src="src/physics.js"></script>
+<script src="src/stats.js"></script>
+<script src="src/scenarios.js"></script>
+<script src="src/view3d.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
